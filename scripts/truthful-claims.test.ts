@@ -8,8 +8,16 @@ const texts = [...files, 'index.html']
   .filter((file) => /\.(tsx?|html)$/.test(file))
   .map((file) => ({ file, text: fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ') }));
 
+const openSourceApp = /open[- ]source(?! (ai |language )?(models?|llms?|weights))/i;
+
+it('the check separates the app from the models that it compares', () => {
+  expect(openSourceApp.test('Try our open-source app')).toBe(true);
+  expect(openSourceApp.test('Model Faceoff is free and open source.')).toBe(true);
+  expect(openSourceApp.test('Compare free and open-source models')).toBe(false);
+});
+
 it('no screen says that the app is open source', () => {
-  expect(texts.filter(({ text }) => /(model faceoff|this app|the app) is[^.]{0,30}open[- ]source|free (and|&amp;|&) open[- ]source/i.test(text)).map(({ file }) => file)).toEqual([]);
+  expect(texts.filter(({ text }) => openSourceApp.test(text)).map(({ file }) => file)).toEqual([]);
 });
 
 it('the email screen says that the app is free', () => {
