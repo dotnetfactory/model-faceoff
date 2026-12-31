@@ -79,7 +79,7 @@ export function EmailGate({ onVerified, onDismiss }: EmailGateProps) {
   return (
     <div className="email-gate-overlay">
       <div className="email-gate-panel">
-        <h2 className="email-gate-title">Model Faceoff is free and open source.</h2>
+        <h2 className="email-gate-title">Model Faceoff is free.</h2>
         <p className="email-gate-text">
           Tell us where to reach you and we&apos;ll let you know when something big ships.
         </p>
